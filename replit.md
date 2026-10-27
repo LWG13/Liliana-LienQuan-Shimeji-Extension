@@ -1,11 +1,11 @@
 # Express.js Starter
 
-A basic Express.js server with a starter route and health check.
+A basic Express.js server that serves a simple HTML starter page.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the JavaScript Express server
-- `GET /api` — starter response
+- `GET /api` — starter page
 - `GET /api/healthz` — health check
 - `pnpm --filter @workspace/api-server run build` — build the server
 - `PORT` is provided by the server workflow and defaults to `3000` for local runs.
@@ -18,7 +18,8 @@ A basic Express.js server with a starter route and health check.
 
 ## Where things live
 
-- `artifacts/api-server/src/` — Express app and routes
+- `artifacts/api-server/index.js` — Express server
+- `artifacts/api-server/ui.html` — starter page
 
 ## Architecture decisions
 
