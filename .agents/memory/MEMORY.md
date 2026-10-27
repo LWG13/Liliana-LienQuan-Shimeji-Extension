@@ -1,0 +1,1 @@
+- [JavaScript-only starter](javascript-only-starter.md) — Keep this project dependency-free, using plain JavaScript and HTML.
