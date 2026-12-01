@@ -1,6 +1,6 @@
 # Liliana Shimeji Extension
 
-Tiện ích trình duyệt nhân vật tương tác **Liliana** (lấy cảm hứng từ Liên Quân Mobile) với hoạt ảnh 2D nhiều khung hình, chuyển động tai và đuôi theo gió, các trạng thái hành động cùng hiệu ứng âm thanh sinh động.
+Tiện ích trình duyệt nhân vật tương tác **Liliana** (lấy cảm hứng từ Liên Quân Mobile) với hoạt ảnh 2D nhiều khung hình, chuyển động tai, các trạng thái hành động cùng hiệu ứng âm thanh sinh động.
 
 ## Tính năng chính
 
