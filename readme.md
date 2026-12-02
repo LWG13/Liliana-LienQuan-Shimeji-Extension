@@ -2,6 +2,10 @@
 
 Tiện ích trình duyệt nhân vật tương tác **Liliana** (lấy cảm hứng từ Liên Quân Mobile) với hoạt ảnh 2D nhiều khung hình các trạng thái hành động cùng hiệu ứng âm thanh.
 
+<p align="center">
+  <img src="./assets/demo.png" width="500">
+</p>
+
 ## Tính năng chính
 
 * **Hoạt ảnh nhân vật 2D mượt mà:** Hỗ trợ nhiều khung hình cho các trạng thái như di chuyển/đi bộ, ngồi thư giãn, vẫy tay (`handWave`), ngủ (`sleep`), thức dậy (`waking`) cùng chuyển động tai.
