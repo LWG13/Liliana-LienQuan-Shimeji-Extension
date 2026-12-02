@@ -1,10 +1,11 @@
 # Liliana Shimeji Extension
 
-Tiện ích trình duyệt nhân vật tương tác **Liliana** (lấy cảm hứng từ Liên Quân Mobile) với hoạt ảnh 2D nhiều khung hình, chuyển động tai, các trạng thái hành động cùng hiệu ứng âm thanh sinh động.
+Tiện ích trình duyệt nhân vật tương tác **Liliana** (lấy cảm hứng từ Liên Quân Mobile) với hoạt ảnh 2D nhiều khung hình các trạng thái hành động cùng hiệu ứng âm thanh.
 
 ## Tính năng chính
 
-* **Hoạt ảnh nhân vật 2D mượt mà:** Hỗ trợ nhiều khung hình cho các trạng thái như di chuyển/đi bộ, ngồi thư giãn, vẫy tay (`handWave`), ngủ (`sleep`), thức dậy (`waking`) cùng chuyển động tai và đuôi theo gió.
+* **Hoạt ảnh nhân vật 2D mượt mà:** Hỗ trợ nhiều khung hình cho các trạng thái như di chuyển/đi bộ, ngồi thư giãn, vẫy tay (`handWave`), ngủ (`sleep`), thức dậy (`waking`) cùng chuyển động tai.
+
 * **Âm thanh & tương tác:** Tích hợp thư mục âm thanh (`sound`) và bảng điều khiển tiện ích qua `popup.html` / `popup.js`.
 * **Tùy chỉnh dễ dàng:** Tổ chức tách biệt mã nguồn tiện ích và bộ tài nguyên (`asset`) để thuận tiện thêm khung hình hoặc cập nhật trạng thái mới.
 
