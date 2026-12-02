@@ -3,7 +3,7 @@
 Tiện ích trình duyệt nhân vật tương tác **Liliana** (lấy cảm hứng từ Liên Quân Mobile) với hoạt ảnh 2D nhiều khung hình các trạng thái hành động cùng hiệu ứng âm thanh.
 
 <p align="center">
-  <img src="./assets/demo.png" width="500">
+  <img src="./demo.png" width="500">
 </p>
 
 ## Tính năng chính
