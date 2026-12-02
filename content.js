@@ -105,8 +105,7 @@ const petState = {
     pose: "standing",  
     action: null,  
     interaction: null,  
-    direction: "idle",  
-
+    direction: "idle",
     isVisible: true,  
     isDragging: false,  
     isSleeping: false,  
@@ -518,7 +517,6 @@ function stopFalling() {
         cancelAnimationFrame(fallAnimationId);  
         fallAnimationId = null;  
     }  
-
     velocityY = 0;  
     hitboxes.style.pointerEvents = "auto";  
 }  
@@ -529,7 +527,7 @@ function startSittingFall(onComplete) {
     stopHandWaveAnimation();  
     
     setPose("sittingFall");  
-
+  
     hitboxes.style.pointerEvents = "auto";  
 
     sittingFallTimer = setTimeout(() => {  
@@ -571,7 +569,6 @@ function startFalling() {
     stopHandWaveAnimation();  
 
     setPose("falling");  
-
     hitboxes.style.pointerEvents = "none";  
 
     const step = () => {  
@@ -1568,7 +1565,9 @@ if (
                     liliana.style.display = "";  
                     petState.isVisible = true;  
                 }  
-
+              
+                if (fallAnimationId !== null || handWaveTimeoutId !== null) return;
+              
                 stopFalling();  
                 stopSittingFall();  
                 stopStandingTimer();  
