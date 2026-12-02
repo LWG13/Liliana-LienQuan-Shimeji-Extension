@@ -76,6 +76,7 @@
     left: 30%;
     width: 40%;
     height: 38%;
+    z-index: 100;
 }
 
 #tail-area {
@@ -84,6 +85,7 @@
     right: 0;
     width: 30%;
     height: 45%;
+    
 }
 
 
@@ -113,9 +115,9 @@
 
 .pet:not(.interacting) #tail-area {
     top: 35%;
-    left: 14%;
-    right: auto;
-    width: 22%;
+    left: 18%;
+    right: 10%;
+    width: 74%;
     height: 43%;
 }
 
@@ -136,7 +138,7 @@
 .pet.interacting #body-area {
     top: 30%;
     left: 20%;
-    width: 50%;
+    width: 40%;
     height: 40%;
 }
 
@@ -144,7 +146,7 @@
     top: 35%;
     left: auto;
     right: 10%;
-    width: 30%;
+    width: 35%;
     height: 45%;
 }
 

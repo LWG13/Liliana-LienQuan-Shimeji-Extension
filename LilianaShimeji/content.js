@@ -242,21 +242,38 @@ const GRAVITY = 0.35;
 
 const LILI_BUBBLE_CONFIG = {  
   pokeThreshold: 4,        
-  idleResetMs: 7000,       
-  bubbleDurationMs: 3000,   
+  idleResetMs: 8000,       
+  bubbleDurationMs: 4500,   
   soundVolume: 1.20
 
 };
 
-const LILI_QUOTES_NORMAL = [
-  "Hôm nay cậu đang làm gì thế?",
-  "Cần tớ đi cùng qua trang khác không?",
-  "Đừng có chọc vào đuôi tớ chứ!",
-  "Đang xem gì mà chăm chú vậy?",
-  "Cậu ngồi máy lâu rồi đấy, nghỉ mắt chút đi.",
-  "Hôm nay gió mát quá, tớ muốn đi dạo quanh màn hình.",
-  "Có chuyện gì vui kể tớ nghe với!"
-];
+const LILI_QUOTES_BY_PART = {
+  head: [
+    "Xoa đầu nhẹ thôi nhé, rối tóc tớ mất!",
+    "Hôm nay cậu đang làm gì thế?",
+    "Có chuyện gì vui kể tớ nghe với!"
+  ],
+  ear: [
+    "Tai tớ nhạy lắm đấy, đừng chạm bất ngờ vậy chứ!",
+    "Nhột quá đi mất, cậu cố tình đúng không?",
+    "Cần tớ đi cùng qua trang khác không?"
+  ],
+  body: [
+    "Đang xem gì mà chăm chú vậy?",
+    "Cậu ngồi máy lâu rồi đấy, nghỉ mắt chút đi.",
+    "Hôm nay gió mát quá, tớ muốn đi dạo quanh màn hình."
+  ],
+  tail: [
+    "Đừng có chọc vào đuôi tớ chứ!",
+    "Đuôi tớ không phải đồ chơi đâu nhé!",
+    "Á! Chạm vào đuôi là tớ giật mình đấy!"
+  ],
+  default: [
+    "Hôm nay cậu đang làm gì thế?",
+    "Có chuyện gì vui kể tớ nghe với!"
+  ]
+};
 
 const LILI_QUOTES_POKE = [
   "Bấm nhiều quá rồi đấy nhé!",
@@ -336,7 +353,9 @@ function startSittingAnimation() {
         petState.isSleeping ||  
         petState.isWakingUp ||  
         petState.interaction !== null ||  
-        !petState.isVisible  
+        !petState.isVisible  ||
+        fallAnimationId !== null ||
+        handWaveTimeoutId !== null
     ) {  
         return;  
     }  
@@ -442,43 +461,55 @@ function startSittingAnimation() {
    bubbleSpeech.style.opacity = "0"  
      
  }  
+let lastBubbleQuote = "";
 
-function handleBubblePoke() {  
-  
-   if (Math.random() >= 0.5) {
-    return;
-   }
-
-   if (!canBubble()) return;
-   
-   pokeCount += 1  
-   clearTimeout(idleResetTimer)  
-    
-   idleResetTimer = setTimeout(() => {  
-     pokeCount = 0  
-     idleResetTimer = null  
-  }, LILI_BUBBLE_CONFIG.idleResetMs)  
-    
-  if (pokeCount >= LILI_BUBBLE_CONFIG.pokeThreshold) {    
-    const index = Math.floor(Math.random() * LILI_QUOTES_POKE.length);  
-    const quote = LILI_QUOTES_POKE[index];  
-    showBubble(quote)  
-   
-  }  
-  else if (pokeCount < LILI_BUBBLE_CONFIG.pokeThreshold) {  
-     const index = Math.floor(Math.random() * LILI_QUOTES_NORMAL.length);  
-     const quote = LILI_QUOTES_NORMAL[index]  
-     showBubble(quote)  
-     
-  }  
-
-  if(Math.random() < 0.5) {
-       playRandomBubbleSound()
+function pickRandomQuote(list) {
+  if (!Array.isArray(list) || list.length === 0) return "";
+  if (list.length === 1) {
+    lastBubbleQuote = list[0];
+    return list[0];
   }
-    
-}  
 
-  // ==========================================  
+  let quote = list[Math.floor(Math.random() * list.length)];
+  if (quote === lastBubbleQuote) {
+    const filtered = list.filter((item) => item !== lastBubbleQuote);
+    quote = filtered[Math.floor(Math.random() * filtered.length)];
+  }
+
+  lastBubbleQuote = quote;
+  return quote;
+}
+
+function handleBubblePoke(part = "default") {
+
+  if (Math.random() >= 0.4) {
+    return;
+  }
+  pokeCount += 1;
+  clearTimeout(idleResetTimer);
+
+  idleResetTimer = setTimeout(() => {
+    pokeCount = 0;
+    idleResetTimer = null;
+  }, LILI_BUBBLE_CONFIG.idleResetMs);
+
+  if (pokeCount >= LILI_BUBBLE_CONFIG.pokeThreshold) {
+    const quote = pickRandomQuote(LILI_QUOTES_POKE);
+    showBubble(quote);
+  } else {
+    const partQuotes = LILI_QUOTES_BY_PART[part] || LILI_QUOTES_BY_PART.default;
+    const quote = pickRandomQuote(partQuotes);
+    showBubble(quote);
+  }
+
+  if (Math.random() < 0.4) {
+    playRandomBubbleSound();
+  }
+}
+
+  
+ 
+// ==========================================  
 // 11. FALLING  
 // ==========================================  
 
@@ -496,7 +527,7 @@ function startSittingFall(onComplete) {
     stopSittingFall();  
     stopStandingTimer();  
     stopHandWaveAnimation();  
-
+    
     setPose("sittingFall");  
 
     hitboxes.style.pointerEvents = "auto";  
@@ -507,7 +538,7 @@ function startSittingFall(onComplete) {
         if (  
             petState.isDragging ||  
             petState.pose !== "sittingFall" ||  
-            !petState.isVisible  
+            !petState.isVisible   
         ) {  
             return;  
         }  
@@ -1375,7 +1406,7 @@ hitboxes.addEventListener("click", (event) => {
 
     if (petState.isDragging) return;  
 
-        handleBubblePoke();  
+        handleBubblePoke(action);  
         executeAction("click", {  
             action  
         });  
