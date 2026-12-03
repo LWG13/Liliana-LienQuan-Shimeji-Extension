@@ -1002,6 +1002,7 @@ function startSleeping() {
     petVisual.className = "pet sleeping";  
 
     playSleepFrame(0);  
+    saveLilianaState();
 }  
 
 // ==========================================  
@@ -1162,8 +1163,11 @@ function executeAction(actionName, payload = {}) {
                 stopWalking();  
                 stopSittingAnimation();  
                 stopHandWaveAnimation();  
+           
+                interact(payload.action); 
 
-                interact(payload.action);  
+                saveLilianaState();
+              
                 break;  
             }  
 
@@ -1187,7 +1191,9 @@ function executeAction(actionName, payload = {}) {
                 petState.action = null;  
 
                 resetIdleTimer();  
-
+              
+                saveLilianaState()
+              
                 break;  
             }  
 
@@ -1197,9 +1203,10 @@ function executeAction(actionName, payload = {}) {
                 stopHandWaveAnimation();  
 
                 startHandWaveAnimation();  
-
+                
                 resetIdleTimer();  
-
+                saveLilianaState();
+              
                 break;  
             }  
         }  
@@ -1361,7 +1368,7 @@ function stopDrag() {
     if (petState.isDragging) {  
         petState.isDragging = false;  
         petState.action = null;  
-
+        saveLilianaState();
       dragResetTimer = setTimeout(() => {  
          wasDragged = false;  
          dragResetTimer = null;  
@@ -1412,9 +1419,87 @@ hitboxes.addEventListener("click", (event) => {
 });  
 
  
+// ==============================≈===≈=======
+// 22. LOCAL MEMORY
+// ==≈=======================================
+
+  const LILI_STORAGE_KEY = "lilianaState";
+
+function saveLilianaState() {
+  if (
+    typeof chrome === "undefined" ||
+    !chrome.storage ||
+    !chrome.storage.local
+  ) {
+    return;
+  }
+
+  const rect = liliana.getBoundingClientRect();
+  const payload = {
+    left: Math.round(rect.left),
+    isSitting: petState.pose === "sitting",
+    isVisible: Boolean(petState.isVisible)
+  };
+
+  chrome.storage.local.set({ [LILI_STORAGE_KEY]: payload });
+}
+
+function applySavedLilianaState(onDone) {
+  if (
+    typeof chrome === "undefined" ||
+    !chrome.storage ||
+    !chrome.storage.local
+  ) {
+    if (typeof onDone === "function") onDone(false);
+    return;
+  }
+ 
+  chrome.storage.local.get([LILI_STORAGE_KEY], (result) => {
+    const saved = result?.[LILI_STORAGE_KEY];
+    if (!saved) {
+      if (typeof onDone === "function") onDone(false);
+      return;
+    }
+    
+    if (typeof saved.left === "number") {
+      const rect = liliana.getBoundingClientRect();
+      const petWidth = rect.width || 120;
+      const maxLeft = Math.max(0, window.innerWidth - petWidth);
+      const clampedLeft = Math.min(Math.max(0, saved.left), maxLeft);
+
+      liliana.style.right = "auto";
+      liliana.style.transform = "none";
+      liliana.style.left = `${clampedLeft}px`;
+    }
+
+    if (saved.isVisible === false) {
+      cancelAllAnimations();
+      petState.isVisible = false;
+      liliana.style.display = "none";
+      if (typeof onDone === "function") onDone(true);
+      return;
+    }
+
+    liliana.style.display = "";
+    petState.isVisible = true;
+
+    if (saved.isSitting) {
+      stopWalking();
+      setPose("sitting");
+      startSittingAnimation();
+      resetIdleTimer();
+    } else {
+      setPose("standing");
+      startWalking();
+      resetIdleTimer();
+    }
+
+    if (typeof onDone === "function") onDone(true);
+  });
+}
 
 // ==========================================  
-// 22. RESIZE  
+// 23. RESIZE  
 // ==========================================  
 
 window.addEventListener("resize", () => {  
@@ -1515,7 +1600,7 @@ function summonLiliana() {
     liliana.style.top = `${startTop}px`;  
 
     startFalling();  
-
+    saveLilianaState();
 }  
 
 function toggleVisibility() {  
@@ -1527,6 +1612,8 @@ function toggleVisibility() {
         petState.isVisible = false;  
 
         liliana.style.display = "none";  
+      
+        saveLilianaState()
 
     } else {  
         liliana.style.display = "";  
@@ -1536,7 +1623,9 @@ function toggleVisibility() {
         petState.pose = "standing";  
 
         setPose("standing");  
-
+      
+        saveLilianaState()
+      
         resetIdleTimer();  
     }  
 }  
@@ -1602,7 +1691,9 @@ if (
 }  
 
 
-resetIdleTimer();
+applySavedLilianaState((restored) => { 
+  if (!restored) resetIdleTimer(); 
+})
 
 }
 
