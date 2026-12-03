@@ -392,6 +392,9 @@ function startSittingAnimation() {
 // ==========================================  
 
  function playRandomBubbleSound() {
+
+  if(handWaveIntervalId !== null || handWaveTimeoutId !== null) return;
+
   if (!Array.isArray(bubbleSound) || bubbleSound.length === 0) return;
 
   const index = Math.floor(Math.random() * bubbleSound.length);
