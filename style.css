@@ -15,6 +15,7 @@
     top: auto;
     width: 100px;
     height: 100px;
+    opacity: 0;
     transform: translateX(-50%);
     pointer-events: auto;
     cursor: grab;

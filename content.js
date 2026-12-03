@@ -1450,6 +1450,7 @@ function applySavedLilianaState(onDone) {
     !chrome.storage ||
     !chrome.storage.local
   ) {
+    liliana.style.opacity = "1";
     if (typeof onDone === "function") onDone(false);
     return;
   }
@@ -1457,6 +1458,7 @@ function applySavedLilianaState(onDone) {
   chrome.storage.local.get([LILI_STORAGE_KEY], (result) => {
     const saved = result?.[LILI_STORAGE_KEY];
     if (!saved) {
+      liliana.style.opacity = "1";
       if (typeof onDone === "function") onDone(false);
       return;
     }
@@ -1494,6 +1496,11 @@ function applySavedLilianaState(onDone) {
       resetIdleTimer();
     }
 
+    requestAnimationFrame(() => {
+      liliana.style.transition = "";
+      liliana.style.opacity = "1";
+    });
+      
     if (typeof onDone === "function") onDone(true);
   });
 }
