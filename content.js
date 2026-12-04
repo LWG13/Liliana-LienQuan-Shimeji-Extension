@@ -390,6 +390,30 @@ function startSittingAnimation() {
 // ==========================================  
 // 10. BUBBLE TEXT INTERACTION  
 // ==========================================  
+ 
+ function updateBubblePosition() {
+  if (!bubbleSpeech || !liliana) return;
+
+  const padding = 8;
+  const petRect = liliana.getBoundingClientRect();
+  const bubbleWidth = bubbleSpeech.offsetWidth || 220;
+
+  
+  const petCenterX = petRect.left + petRect.width / 2;
+  const desiredViewportLeft = petCenterX - bubbleWidth / 2;
+
+  
+  const minLeft = padding;
+  const maxLeft = Math.max(padding, window.innerWidth - bubbleWidth - padding);
+
+  const clampedViewportLeft = Math.min(Math.max(minLeft, desiredViewportLeft), maxLeft);
+
+  // Chuyển ngược từ tọa độ viewport sang tọa độ tương đối bên trong #liliana
+  const relativeLeft = clampedViewportLeft - petRect.left;
+
+  bubbleSpeech.style.transform = "none";
+  bubbleSpeech.style.left = `${relativeLeft}px`;
+}
 
  function playRandomBubbleSound() {
 
@@ -443,7 +467,8 @@ function startSittingAnimation() {
    if(!canBubble() || !bubbleSpeech) return;  
    clearTimeout(bubbleHideTimer)  
      
-   bubbleSpeech.textContent = quote;  
+   bubbleSpeech.textContent = quote; 
+   updateBubblePosition(); 
    bubbleSpeech.style.opacity = "1";  
      
    bubbleHideTimer = setTimeout(() => {  
